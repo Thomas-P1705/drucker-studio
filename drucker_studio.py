@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Drucker Studio 3.2.1 – Etiketten gestalten und drucken (früher „Fichero Studio“).
+Drucker Studio 3.2.1 – Etiketten gestalten und drucken ("Thomas Paustian").
 
 Text, QR-Code und Bild auf einem Etikett, mit Live-Vorschau.
 Kabel-Fahnenetiketten und Stapeldruck aus Excel/CSV.
