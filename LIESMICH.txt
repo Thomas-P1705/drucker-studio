@@ -1,0 +1,88 @@
+DRUCKER STUDIO 3.1.0 „Hertz“ – Etiketten für Fichero D11s, Olympia P22, Niimbot B1, Phomemo M110
+=========================================================================================
+SYSTEMVORAUSSETZUNGEN
+- macOS 10.15 (Catalina) oder neuer
+- Bluetooth-fähiger Mac (für Fichero, P22, B1)
+- USB-Anschluss (für Phomemo M110)
+- Für die einfache App: Python 3.9+ (von python.org)
+- Für die eigenständige App: Kein Python nötig!
+
+STARTEN (Mac)
+1. Ordner „drucker-studio“ entpacken, z. B. in „Dokumente“.
+2. Einmalig im Terminal ausführbar machen:
+      chmod +x ~/Documents/drucker-studio/start.command
+3. Doppelklick auf „start.command“.
+   Beim ersten Mal: Rechtsklick → „Öffnen“ (macOS fragt wegen unbekanntem Entwickler).
+   Der erste Start installiert die Pakete und dauert etwa eine Minute.
+4. macOS fragt, ob das Terminal Bluetooth verwenden darf → „Erlauben“.
+
+Falls Python fehlt: https://www.python.org/downloads/ (enthält alles für das Fenster).
+
+EIGENSTÄNDIGE APP (Python fest eingebaut – empfohlen)
+1. Einmalig im Terminal ausführbar machen:
+      chmod +x ~/Documents/drucker-studio/"Komplett-App bauen.command"
+2. Rechtsklick auf „Komplett-App bauen.command“ → „Öffnen“.
+   Dauert beim ersten Mal 3–5 Minuten (lädt PyInstaller und baut die App).
+3. Ergebnis:
+   - „Drucker Studio.app“ im Programme-Ordner – läuft ohne Python,
+     ohne Terminal und ohne den Ordner drucker-studio.
+   - „Drucker Studio <Version> (Mac arm64).zip“ im Ordner drucker-studio
+     zum Weitergeben an andere Macs (gleicher Prozessor-Typ: arm64 = Apple-Chip,
+     x86_64 = Intel). Auf dem anderen Mac beim ersten Öffnen:
+     Rechtsklick → Öffnen bzw. Systemeinstellungen → Datenschutz & Sicherheit
+     → „Trotzdem öffnen“.
+4. Nach einem Update: Skript einfach noch einmal ausführen.
+- Bau-Protokoll bei Problemen:
+  ~/Library/Application Support/Drucker Studio/build/build.log
+
+ALS EINFACHE MAC-APP (nutzt das installierte Python)
+1. Einmalig im Terminal ausführbar machen:
+      chmod +x ~/Documents/drucker-studio/"App erstellen.command"
+2. Rechtsklick auf „App erstellen.command“ → „Öffnen“.
+   Das Skript richtet alles ein und legt „Drucker Studio“ in den
+   Programme-Ordner (mit deinem Logo als Symbol).
+3. Ab jetzt startest du Drucker Studio wie jede andere App:
+   Launchpad, Spotlight (Cmd+Leertaste „Fichero“) oder ins Dock ziehen.
+4. Beim ersten Drucken fragt macOS nach Bluetooth → „Erlauben“.
+- Nach einem Update: neue Dateien in den Ordner kopieren und
+  „App erstellen.command“ noch einmal ausführen.
+- Den Ordner „drucker-studio“ danach behalten (für Updates).
+- Fehlerprotokoll: ~/Library/Logs/Drucker Studio.log
+- start.command funktioniert weiterhin als Alternative.
+
+DRUCKEN
+- Drucker einschalten. In der Handy-App ggf. „Trennen“ drücken
+  (der Drucker erlaubt nur eine Verbindung gleichzeitig).
+- „Drucker suchen“ → zeigt Akku und Status.
+- Text, QR-Code und/oder Bild eintragen, Vorschau prüfen, „Drucken“ (oder Cmd+P).
+- Steht der Druck auf dem Kopf: Haken bei „Um 180° drehen“.
+- Dichte: Hell / Normal / Dunkel.
+- Standardlänge 28 mm (Knopf „28 mm“ stellt sie wieder her).
+- Länge in 1-mm-Schritten: Knöpfe − / + oder Pfeiltasten
+  (→ ↑ = länger, ← ↓ = kürzer, mit Umschalttaste 10 mm).
+  Im Textfeld bewegen die Pfeiltasten den Cursor – einmal neben das
+  Textfeld klicken, dann ändern sie wieder die Länge.
+
+STAPELDRUCK (EXCEL / CSV)
+- Die erste Zeile der Datei muss die Spaltennamen enthalten (z. B. „Kabel“, „Von“, „Nach“).
+- Im Textfeld können Platzhalter wie {Kabel} oder {Von} verwendet werden.
+  Diese werden beim Stapeldruck automatisch durch die Werte der jeweiligen Zeile ersetzt.
+- Mehrere Dateien können untereinander oder nebeneinander (Zeile 1 + Zeile 1) kombiniert werden.
+
+OLYMPIA P22
+- Unter „Drucker“ beim Modell „Olympia P22“ wählen.
+- Wichtig: Den P22 NICHT in den Mac-Systemeinstellungen → Bluetooth koppeln.
+  Ist er dort schon verbunden: „Trennen“ bzw. „Ignorieren“. Der P22 ist für
+  das Programm nur sichtbar, solange keine andere Verbindung besteht.
+- Auch die Labelnize-App auf dem Handy schließen.
+- „Drucker suchen“ zeigt Akku, Status und die eingelegte Rolle (z. B. 14 × 40 mm).
+- Standardlänge beim P22: 40 mm (Knopf „40 mm“). Länge passend zur Rolle wählen.
+- Jedes Modell merkt sich seinen eigenen Drucker und seine eigene Etikettlänge.
+- Steht der Druck auf dem Kopf: „Um 180° drehen“ einschalten.
+- Technik: Protokoll aus github.com/merlinschumacher/nelko-p21-print und
+  github.com/hk7j6jhtpj-pixel/nelko-label-printer (Nelko P21/P22, baugleich).
+
+NIIMBOT B1
+- Unter „Drucker“ beim Modell „Niimbot B1“ wählen.
+- Der B1 druckt große Etiketten (Druckkopf 48 mm). Statt „Länge“ gibt es
+  „Breite“ (20–50 mm) und „Höhe“ (10–80 mm). Knopf „50×30 mm“ = Standardrolle.
